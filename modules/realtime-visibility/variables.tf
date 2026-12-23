@@ -147,3 +147,39 @@ variable "intermediate_role_arn" {
   default     = ""
   description = "CrowdStrike Role ARN for cross-account access"
 }
+
+# Real-time read-only CloudTrail events
+variable "ingest_readonly_events" {
+  type        = bool
+  default     = false
+  description = "Send a curated set of read-only CloudTrail management events and all failed read-only calls to CrowdStrike in real time. Requires log_ingestion_method = eventbridge."
+}
+
+variable "readonly_delivery_method" {
+  type        = string
+  default     = "bus"
+  description = "Delivery of real-time read-only events: bus (CrowdStrike event bus) or webhook (CrowdStrike HTTPS ingest endpoint)."
+  validation {
+    condition     = contains(["bus", "webhook"], var.readonly_delivery_method)
+    error_message = "readonly_delivery_method must be bus or webhook."
+  }
+}
+
+variable "readonly_ingest_endpoint" {
+  type        = string
+  default     = ""
+  description = "CrowdStrike HTTPS ingest endpoint. Required when readonly_delivery_method is webhook."
+}
+
+variable "readonly_ingest_token" {
+  type        = string
+  default     = ""
+  sensitive   = true
+  description = "Per-account ingest token from CrowdStrike. Required when readonly_delivery_method is webhook."
+}
+
+variable "falcon_cid" {
+  type        = string
+  default     = ""
+  description = "Falcon CID, sent in the x-cs-cid header. Required when readonly_delivery_method is webhook."
+}

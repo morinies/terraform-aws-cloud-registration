@@ -171,6 +171,12 @@ module "realtime_visibility" {
   log_ingestion_kms_key_arn      = var.log_ingestion_kms_key_arn
   external_id                    = local.external_id
   intermediate_role_arn          = local.intermediate_role_arn
+  # Real-time read-only CloudTrail events
+  ingest_readonly_events   = var.ingest_readonly_events
+  readonly_delivery_method = var.readonly_delivery_method
+  readonly_ingest_endpoint = var.readonly_ingest_endpoint
+  readonly_ingest_token    = var.readonly_ingest_token
+  falcon_cid               = var.falcon_cid
 
   depends_on = [
     data.crowdstrike_cloud_aws_account.target,

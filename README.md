@@ -309,9 +309,11 @@ module "fcs_account_us_east_2" {
 | <a name="input_eventbridge_role_name"></a> [eventbridge\_role\_name](#input\_eventbridge\_role\_name) | The eventbridge role name | `string` | `"CrowdStrikeCSPMEventBridge"` | no |
 | <a name="input_eventbus_arn"></a> [eventbus\_arn](#input\_eventbus\_arn) | Eventbus ARN to send events to | `string` | `""` | no |
 | <a name="input_external_id"></a> [external\_id](#input\_external\_id) | The external ID used to assume the AWS reader role | `string` | `""` | no |
+| <a name="input_falcon_cid"></a> [falcon\_cid](#input\_falcon\_cid) | Falcon CID, sent in the x-cs-cid header. Required when readonly\_delivery\_method is webhook. | `string` | `""` | no |
 | <a name="input_falcon_client_id"></a> [falcon\_client\_id](#input\_falcon\_client\_id) | Falcon API Client ID | `string` | n/a | yes |
 | <a name="input_falcon_client_secret"></a> [falcon\_client\_secret](#input\_falcon\_client\_secret) | Falcon API Client Secret | `string` | n/a | yes |
 | <a name="input_iam_role_name"></a> [iam\_role\_name](#input\_iam\_role\_name) | The name of the reader role | `string` | `""` | no |
+| <a name="input_ingest_readonly_events"></a> [ingest\_readonly\_events](#input\_ingest\_readonly\_events) | Send a curated set of read-only CloudTrail management events and all failed read-only calls to CrowdStrike in real time. Requires enable\_realtime\_visibility and log\_ingestion\_method = eventbridge. | `bool` | `false` | no |
 | <a name="input_intermediate_role_arn"></a> [intermediate\_role\_arn](#input\_intermediate\_role\_arn) | The intermediate role that is allowed to assume the reader role | `string` | `""` | no |
 | <a name="input_is_gov"></a> [is\_gov](#input\_is\_gov) | Set to true if you are deploying in gov Falcon | `bool` | `false` | no |
 | <a name="input_is_primary_region"></a> [is\_primary\_region](#input\_is\_primary\_region) | Explicit override for primary-region detection. Prefer setting 'region' instead, which lets the module derive this. Provided for callers that want to gate global resources directly. When null, derived by comparing the region against primary\_region. | `bool` | `null` | no |
@@ -323,6 +325,9 @@ module "fcs_account_us_east_2" {
 | <a name="input_organization_id"></a> [organization\_id](#input\_organization\_id) | The AWS Organization ID. Leave blank if when onboarding single account | `string` | `""` | no |
 | <a name="input_permissions_boundary"></a> [permissions\_boundary](#input\_permissions\_boundary) | The name of the policy used to set the permissions boundary for IAM roles | `string` | `""` | no |
 | <a name="input_primary_region"></a> [primary\_region](#input\_primary\_region) | Region for deploying global AWS resources (IAM roles, policies, etc.) that are account-wide and only need to be created once. Distinct from agentless\_scanning\_regions which controls region-specific resource deployment. | `string` | n/a | yes |
+| <a name="input_readonly_delivery_method"></a> [readonly\_delivery\_method](#input\_readonly\_delivery\_method) | Delivery of real-time read-only events: bus (CrowdStrike event bus) or webhook (CrowdStrike HTTPS ingest endpoint). | `string` | `"bus"` | no |
+| <a name="input_readonly_ingest_endpoint"></a> [readonly\_ingest\_endpoint](#input\_readonly\_ingest\_endpoint) | CrowdStrike HTTPS ingest endpoint. Required when readonly\_delivery\_method is webhook. | `string` | `""` | no |
+| <a name="input_readonly_ingest_token"></a> [readonly\_ingest\_token](#input\_readonly\_ingest\_token) | Per-account ingest token from CrowdStrike. Required when readonly\_delivery\_method is webhook. | `string` | `""` | no |
 | <a name="input_region"></a> [region](#input\_region) | The region this module instance deploys into. Set this explicitly when the module is called with depends\_on, or in any topology where Terraform defers data source reads to apply time - otherwise the count expressions gated on region cannot be resolved at plan time. When null, the region is read from data.aws\_region.current. | `string` | `null` | no |
 | <a name="input_resource_prefix"></a> [resource\_prefix](#input\_resource\_prefix) | The prefix to be added to all resource names | `string` | `"CrowdStrike"` | no |
 | <a name="input_resource_suffix"></a> [resource\_suffix](#input\_resource\_suffix) | The suffix to be added to all resource names | `string` | `""` | no |

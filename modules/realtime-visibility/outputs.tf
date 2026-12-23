@@ -23,3 +23,8 @@ output "sns_subscription_arn" {
   value       = try(aws_sns_topic_subscription.cloudtrail_logs_sns_subscription[0].arn, "")
   description = "ARN of the SNS subscription linking customer topic to SQS queue"
 }
+
+output "rt_readonly_rule_name" {
+  value       = try(aws_cloudwatch_event_rule.rt_ro[0].name, "")
+  description = "Name of the real-time read-only CloudTrail rule, or empty when it is not created"
+}
