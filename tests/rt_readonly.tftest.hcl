@@ -118,6 +118,11 @@ run "bus_delivery" {
     error_message = "bus target must use the EventBridge role"
   }
   assert {
+    # EventBridge rejects a retry policy on an event bus target (PutTargets ValidationException).
+    condition     = length(aws_cloudwatch_event_target.rt_ro_bus[0].retry_policy) == 0
+    error_message = "bus target must not set a retry policy: EventBridge rejects it for event bus targets"
+  }
+  assert {
     condition     = length(aws_cloudwatch_event_connection.rt_ro) == 0 && length(aws_cloudwatch_event_api_destination.rt_ro) == 0
     error_message = "bus delivery must not create webhook resources"
   }

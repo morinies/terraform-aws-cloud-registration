@@ -65,10 +65,7 @@ resource "aws_cloudwatch_event_target" "rt_ro_bus" {
   arn       = local.eventbus_arn
   role_arn  = local.eventbridge_role_arn
   target_id = "CrowdStrikeRTBus"
-  retry_policy {
-    maximum_event_age_in_seconds = 86400
-    maximum_retry_attempts       = 185
-  }
+  # No retry_policy: EventBridge rejects it for event bus targets (as the existing rw/ro targets).
 
   depends_on = [
     aws_iam_role_policy.inline_policy,
