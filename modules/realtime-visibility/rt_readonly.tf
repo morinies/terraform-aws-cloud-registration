@@ -2,10 +2,15 @@
 # A parallel rule next to the rw and ro rules in rules.tf. Those rules do not change.
 
 locals {
-  rt_ro_rule_name = "${var.resource_prefix}cs-rt-ro-cloudtrail${var.resource_suffix}"
-  # The pattern file is the checked source that the CloudFormation templates also use.
-  # jsondecode/jsonencode removes the whitespace.
-  rt_ro_pattern = jsonencode(jsondecode(file("${path.module}/rt_readonly_pattern.json")))
+  # The pattern file is the checked source that the CloudFormation templates also use (configs
+  # modular-cft/rt_readonly_pattern.json): a list with one event pattern per rule. The split follows the
+  # read-only rule group of configs PR #2355 (pattern size limit). jsondecode/jsonencode removes the whitespace.
+  rt_ro_patterns = [for p in jsondecode(file("${path.module}/rt_readonly_pattern.json")) : jsonencode(p)]
+  # Rule 1 keeps the name cs-rt-ro-cloudtrail (and index 0), so existing state stays valid. The cs-rt-* names
+  # are trusted by the CSPMEventBridge role, so rules can be added later without an IAM change.
+  rt_ro_rule_names = [for i in range(length(local.rt_ro_patterns)) :
+    "${var.resource_prefix}cs-rt-ro-cloudtrail${i == 0 ? "" : "-${i + 1}"}${var.resource_suffix}"
+  ]
 
   # Gov-commercial is out of scope: its primary region has no EventBridge role ARN.
   rt_ro_enabled         = var.ingest_readonly_events && local.use_eventbridge_method && !var.is_gov_commercial
@@ -51,17 +56,17 @@ resource "aws_cloudwatch_event_api_destination" "rt_ro" {
 }
 
 resource "aws_cloudwatch_event_rule" "rt_ro" {
-  count         = local.create_rt_ro ? 1 : 0
-  name          = local.rt_ro_rule_name
+  count         = local.create_rt_ro ? length(local.rt_ro_patterns) : 0
+  name          = local.rt_ro_rule_names[count.index]
   description   = "cs-rt-ro v1 CrowdStrike real-time read-only events" # v1 is the content version that the health check reads.
-  event_pattern = local.rt_ro_pattern
+  event_pattern = local.rt_ro_patterns[count.index]
   state         = "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS"
   tags          = var.tags
 }
 
 resource "aws_cloudwatch_event_target" "rt_ro_bus" {
-  count     = local.create_rt_ro && !local.create_rt_ro_webhook ? 1 : 0
-  rule      = aws_cloudwatch_event_rule.rt_ro[0].name
+  count     = local.create_rt_ro && !local.create_rt_ro_webhook ? length(aws_cloudwatch_event_rule.rt_ro) : 0
+  rule      = aws_cloudwatch_event_rule.rt_ro[count.index].name
   arn       = local.eventbus_arn
   role_arn  = local.eventbridge_role_arn
   target_id = "CrowdStrikeRTBus"
@@ -73,8 +78,8 @@ resource "aws_cloudwatch_event_target" "rt_ro_bus" {
 }
 
 resource "aws_cloudwatch_event_target" "rt_ro_webhook" {
-  count     = local.create_rt_ro_webhook ? 1 : 0
-  rule      = aws_cloudwatch_event_rule.rt_ro[0].name
+  count     = local.create_rt_ro_webhook ? length(aws_cloudwatch_event_rule.rt_ro) : 0
+  rule      = aws_cloudwatch_event_rule.rt_ro[count.index].name
   arn       = aws_cloudwatch_event_api_destination.rt_ro[0].arn
   role_arn  = local.eventbridge_role_arn
   target_id = "CrowdStrikeRTWebhook"

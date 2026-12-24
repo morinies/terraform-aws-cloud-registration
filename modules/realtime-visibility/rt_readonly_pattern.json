@@ -1,13 +1,495 @@
-{
-  "source": [{"prefix": "aws."}],
-  "detail-type": [{"suffix": "via CloudTrail"}],
-  "detail": {"readOnly": [true]},
-  "$or": [
-    {"detail": {"eventSource": ["sts.amazonaws.com"], "eventName": ["GetCallerIdentity"]}},
-    {"detail": {"eventSource": ["secretsmanager.amazonaws.com"]}},
-    {"detail": {"eventSource": ["ssm.amazonaws.com"], "eventName": [{"prefix": "GetParameter"}]}},
-    {"detail": {"eventSource": ["iam.amazonaws.com"], "eventName": ["GetAccountAuthorizationDetails", "GetPolicyVersion", "GetUser", {"prefix": "List"}]}},
-    {"detail": {"eventSource": ["cloudtrail.amazonaws.com", "config.amazonaws.com", "guardduty.amazonaws.com"]}},
-    {"detail": {"errorCode": [{"exists": true}]}}
-  ]
-}
+[
+  {
+    "source": [
+      {
+        "prefix": "aws."
+      }
+    ],
+    "detail-type": [
+      {
+        "suffix": "via CloudTrail"
+      }
+    ],
+    "detail": {
+      "readOnly": [
+        true
+      ]
+    },
+    "$or": [
+      {
+        "detail": {
+          "eventSource": [
+            "access-analyzer.amazonaws.com",
+            "account.amazonaws.com",
+            "backup.amazonaws.com",
+            "bcm-data-exports.amazonaws.com",
+            "bedrock.amazonaws.com",
+            "billing.amazonaws.com",
+            "billingconsole.amazonaws.com",
+            "budgets.amazonaws.com",
+            "ce.amazonaws.com",
+            "cloudtrail.amazonaws.com",
+            "cognito-identity.amazonaws.com",
+            "cognito-idp.amazonaws.com",
+            "config.amazonaws.com",
+            "consolidatedbilling.amazonaws.com",
+            "cur.amazonaws.com",
+            "detective.amazonaws.com",
+            "ecr.amazonaws.com",
+            "eks.amazonaws.com",
+            "events.amazonaws.com",
+            "fms.amazonaws.com",
+            "freetier.amazonaws.com",
+            "guardduty.amazonaws.com",
+            "iam.amazonaws.com",
+            "identitystore.amazonaws.com",
+            "inspector2.amazonaws.com",
+            "invoicing.amazonaws.com",
+            "logs.amazonaws.com",
+            "macie2.amazonaws.com",
+            "monitoring.amazonaws.com",
+            "oam.amazonaws.com",
+            "organizations.amazonaws.com",
+            "payments.amazonaws.com",
+            "secretsmanager.amazonaws.com",
+            "security-ir.amazonaws.com",
+            "securityhub.amazonaws.com",
+            "securitylake.amazonaws.com",
+            "servicequotas.amazonaws.com",
+            "ses.amazonaws.com",
+            "signin.amazonaws.com",
+            "ssm.amazonaws.com",
+            "sso-directory.amazonaws.com",
+            "sso.amazonaws.com",
+            "sts.amazonaws.com"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "kms.amazonaws.com"
+          ],
+          "eventName": [
+            {
+              "anything-but": [
+                "Decrypt",
+                "Encrypt",
+                "GenerateDataKey",
+                "GenerateDataKeyPair",
+                "GenerateDataKeyPairWithoutPlaintext",
+                "GenerateDataKeyWithoutPlaintext",
+                "GenerateMac",
+                "ReEncrypt",
+                "Sign",
+                "Verify",
+                "VerifyMac"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "detail": {
+          "errorCode": [
+            {
+              "exists": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "source": [
+      {
+        "prefix": "aws."
+      }
+    ],
+    "detail-type": [
+      {
+        "suffix": "via CloudTrail"
+      }
+    ],
+    "detail": {
+      "readOnly": [
+        true
+      ]
+    },
+    "$or": [
+      {
+        "detail": {
+          "eventSource": [
+            "ec2.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeAccountAttributes",
+            "DescribeAddresses",
+            "DescribeAvailabilityZones",
+            "DescribeClientVpnEndpoints",
+            "DescribeFlowLogs",
+            "DescribeIamInstanceProfileAssociations",
+            "DescribeImages",
+            "DescribeInstanceAttribute",
+            "DescribeInstanceStatus",
+            "DescribeInstanceTypes",
+            "DescribeInstances",
+            "DescribeInternetGateways",
+            "DescribeKeyPairs",
+            "DescribeLaunchTemplateVersions",
+            "DescribeLaunchTemplates",
+            "DescribeNatGateways",
+            "DescribeNetworkAcls",
+            "DescribeNetworkInterfaces",
+            "DescribeRegions",
+            "DescribeRouteTables",
+            "DescribeSecurityGroupRules",
+            "DescribeSecurityGroups",
+            "DescribeSnapshotAttribute",
+            "DescribeSnapshots",
+            "DescribeSpotInstanceRequests",
+            "DescribeSubnets",
+            "DescribeTags",
+            "DescribeTransitGateways",
+            "DescribeVolumes",
+            "DescribeVpcEndpoints",
+            "DescribeVpcPeeringConnections",
+            "DescribeVpcs",
+            "DescribeVpnConnections",
+            "DescribeVpnGateways",
+            "GetConsoleOutput",
+            "GetConsoleScreenshot",
+            "GetLaunchTemplateData",
+            "GetPasswordData"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "rds.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeDBClusterSnapshots",
+            "DescribeDBClusters",
+            "DescribeDBInstances",
+            "DescribeDBLogFiles",
+            "DescribeDBProxies",
+            "DescribeDBSnapshotAttributes",
+            "DescribeDBSnapshots",
+            "DownloadCompleteDBLogFile",
+            "DownloadDBLogFilePortion"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "s3.amazonaws.com"
+          ],
+          "eventName": [
+            "GetAccountPublicAccessBlock",
+            "GetBucketAcl",
+            "GetBucketEncryption",
+            "GetBucketLifecycle",
+            "GetBucketLocation",
+            "GetBucketLogging",
+            "GetBucketNotification",
+            "GetBucketPolicy",
+            "GetBucketPolicyStatus",
+            "GetBucketPublicAccessBlock",
+            "GetBucketReplication",
+            "GetBucketTagging",
+            "GetBucketVersioning",
+            "GetBucketWebsite",
+            "ListBuckets"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "source": [
+      {
+        "prefix": "aws."
+      }
+    ],
+    "detail-type": [
+      {
+        "suffix": "via CloudTrail"
+      }
+    ],
+    "detail": {
+      "readOnly": [
+        true
+      ]
+    },
+    "$or": [
+      {
+        "detail": {
+          "eventSource": [
+            "cloudformation.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeStackResources",
+            "DescribeStacks",
+            "GetTemplate",
+            "GetTemplateSummary",
+            "ListExports",
+            "ListStacks"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "codebuild.amazonaws.com"
+          ],
+          "eventName": [
+            "BatchGetBuilds",
+            "BatchGetProjects",
+            "ListBuilds",
+            "ListProjects",
+            "ListSourceCredentials"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "ecs.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeClusters",
+            "DescribeServices",
+            "DescribeTaskDefinition",
+            "DescribeTasks",
+            "ListClusters",
+            "ListServices",
+            "ListTaskDefinitions",
+            "ListTasks"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "elasticloadbalancing.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeListeners",
+            "DescribeLoadBalancers",
+            "DescribeTargetGroups",
+            "DescribeTargetHealth"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "lambda.amazonaws.com"
+          ],
+          "eventName": [
+            {
+              "wildcard": "Get*"
+            },
+            {
+              "wildcard": "List*"
+            }
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "lightsail.amazonaws.com"
+          ],
+          "eventName": [
+            "GetInstanceAccessDetails",
+            "GetInstances",
+            "GetKeyPairs",
+            "GetRelationalDatabaseMasterUserPassword"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "route53.amazonaws.com"
+          ],
+          "eventName": [
+            "GetHostedZone",
+            "ListHostedZones",
+            "ListHostedZonesByName",
+            "ListQueryLoggingConfigs",
+            "ListResourceRecordSets"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "sagemaker.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeNotebookInstance",
+            "ListEndpoints",
+            "ListModels",
+            "ListNotebookInstances"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "sns.amazonaws.com"
+          ],
+          "eventName": [
+            "GetSMSAttributes",
+            "GetTopicAttributes",
+            "ListPlatformApplications",
+            "ListSubscriptions",
+            "ListSubscriptionsByTopic",
+            "ListTopics"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "source": [
+      {
+        "prefix": "aws."
+      }
+    ],
+    "detail-type": [
+      {
+        "suffix": "via CloudTrail"
+      }
+    ],
+    "detail": {
+      "readOnly": [
+        true
+      ]
+    },
+    "$or": [
+      {
+        "detail": {
+          "eventSource": [
+            "acm.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeCertificate",
+            "ListCertificates"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "apigateway.amazonaws.com"
+          ],
+          "eventName": [
+            "GetApiKey",
+            "GetApiKeys",
+            "GetExport",
+            "GetRestApis",
+            "GetStages",
+            "GetUsagePlans"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "comprehend.amazonaws.com"
+          ],
+          "eventName": [
+            "DetectEntities",
+            "DetectKeyPhrases",
+            "DetectSentiment",
+            "ListEndpoints"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "dynamodb.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeTable",
+            "ListBackups",
+            "ListTables"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "elasticache.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeCacheClusters"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "elasticbeanstalk.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeApplications",
+            "DescribeConfigurationSettings",
+            "DescribeEnvironments"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "glue.amazonaws.com"
+          ],
+          "eventName": [
+            "GetConnection",
+            "GetConnections"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "redshift.amazonaws.com"
+          ],
+          "eventName": [
+            "DescribeClusters",
+            "GetClusterCredentials",
+            "GetClusterCredentialsWithIAM"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "route53domains.amazonaws.com"
+          ],
+          "eventName": [
+            "GetDomainDetail",
+            "ListDomains"
+          ]
+        }
+      },
+      {
+        "detail": {
+          "eventSource": [
+            "tagging.amazonaws.com"
+          ],
+          "eventName": [
+            "GetResources"
+          ]
+        }
+      }
+    ]
+  }
+]
